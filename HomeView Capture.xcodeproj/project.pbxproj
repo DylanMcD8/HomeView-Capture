@@ -193,7 +193,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "HomeView Capture";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "local.dylan.homeview-capture";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sunapps.homeview-capture";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -217,7 +217,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "HomeView Capture";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "local.dylan.homeview-capture";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sunapps.homeview-capture";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 			};
