@@ -1,0 +1,31 @@
+# macOS and Xcode
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Generated builds and dependency downloads
+[Bb]uild/
+Backups/
+ReleaseSources/
+*.app/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Private pairing and capture artifacts
+*.private
+*.key
+*.p12
+*.p8
+.env
+.env.*
+private/
+captures/
+app-sessions/
+sessions/
+*.log
+*.h264
+*.h265
+*.hevc
+HomeView-*.png

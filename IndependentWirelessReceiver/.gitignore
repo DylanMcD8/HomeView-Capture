@@ -1,0 +1,17 @@
+# Machine-local dependencies and generated artifacts
+.venv/
+build/
+__pycache__/
+*.pyc
+# Private normal-pairing credentials, receiver keys, logs, and captures
+*.private
+private/
+captures/
+*.key
+*.log
+*.h264
+*.h265
+*.hevc
+*.png
+
+app-sessions/
