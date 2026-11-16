@@ -2,8 +2,7 @@
 
 **HomeView Capture** is a native macOS app for viewing a physical HomeView over Wi-Fi and saving screenshots at full quality and resolution. This is in contrast to QuickTime and similar features, which cap out at 1080×1080 and are more compressed. HomeView Capture is available as a ready-to-go notarized app to make everything quick and easy!
 
-**Download Latest Release — coming soon.**
-<!-- Replace with the latest-release download URL once the GitHub repository and app ZIP are published. -->
+[**Download Latest Release**](https://github.com/DylanMcD8/HomeView-Capture/releases/latest/download/HomeView-Capture.zip)
 
 ## Features
 - **Full Quality Wi-Fi Connection** HomeView Capture uses an independent Wi-Fi receiver to connect to HomeView, unlocking full 1088 × 1088 quality.
