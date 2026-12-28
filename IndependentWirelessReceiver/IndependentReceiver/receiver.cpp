@@ -53,7 +53,9 @@ static void format(void*,unsigned char*,unsigned short*,bool*,bool*,uint64_t*){}
 static void data(void*,const void*,int){}
 static void progress(void*,uint32_t*,uint32_t*,uint32_t*){}
 static void remote(void*,const char*,const char*){}
-static void client(void*,char*,char*model,char*,bool*admit){*admit=model && !strcmp(model,"HomeAccessory17,1");printf("CLIENT model=%s admitted=%s\n",model?model:"unknown",*admit?"yes":"no");}
+// Keep in sync with control.py and NativeWirelessCapture.swift.
+static bool supportedModel(const char*model){return model && (!strcmp(model,"HomeAccessory17,1") || !strcmp(model,"HomeAccessory17,2"));}
+static void client(void*,char*,char*model,char*,bool*admit){*admit=supportedModel(model);printf("CLIENT model=%s admitted=%s\n",model?model:"unknown",*admit?"yes":"no");}
 static void pin(void*,char*p){printf("RECEIVER_PAIRING_PIN %s\n",p);}
 static void reg(void*,const char*,const char*,const char*){puts("Receiver client pairing completed");}
 static bool registered(void*,const char*){return false;}

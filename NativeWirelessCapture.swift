@@ -8,6 +8,8 @@ struct HomeViewEndpoint {
 }
 
 final class HomeViewDiscovery: NSObject, NetServiceBrowserDelegate, NetServiceDelegate {
+    // Keep in sync with control.py and receiver.cpp.
+    private static let supportedModels: Set<String> = ["HomeAccessory17,1", "HomeAccessory17,2"]
     private let browser = NetServiceBrowser()
     private var services: [NetService] = []
     private var resolved: [String: HomeViewEndpoint] = [:]
@@ -26,7 +28,7 @@ final class HomeViewDiscovery: NSObject, NetServiceBrowserDelegate, NetServiceDe
     func netServiceDidResolveAddress(_ sender: NetService) {
         let txt = NetService.dictionary(fromTXTRecord: sender.txtRecordData() ?? Data())
         let model = String(data: txt["model"] ?? txt["am"] ?? Data(), encoding: .utf8)
-        guard model == "HomeAccessory17,1", let host = sender.hostName, sender.port > 0 else { return }
+        guard let model, Self.supportedModels.contains(model), let host = sender.hostName, sender.port > 0 else { return }
         resolved[key(sender)] = HomeViewEndpoint(name: sender.name, host: host, port: sender.port)
         publish()
     }

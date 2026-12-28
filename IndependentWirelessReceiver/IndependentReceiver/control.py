@@ -22,6 +22,9 @@ from pyatv.protocols.airplay.auth import pair_setup, verify_connection
 from pyatv.support.http import http_connect
 
 
+# Keep in sync with receiver.cpp and NativeWirelessCapture.swift.
+SUPPORTED_MODELS = {'HomeAccessory17,1', 'HomeAccessory17,2'}
+
 CONTROL_ERRORS = (OSError, asyncio.TimeoutError, ValueError, RuntimeError,
                   exceptions.AuthenticationError, exceptions.PairingError,
                   exceptions.InvalidCredentialsError, exceptions.ProtocolError,
@@ -162,7 +165,7 @@ async def run(args):
         verifier = await asyncio.wait_for(verify_connection(credentials, connection), 15)
         info_response = await connection.send_and_receive('GET', '/info', headers={'User-Agent': 'AirPlay/320.20'})
         info = plistlib.loads(info_response.body)
-        if info.get('model') != 'HomeAccessory17,1':
+        if info.get('model') not in SUPPORTED_MODELS:
             raise ValueError('Authenticated target is not the physical HomeView model')
         print(f"Authenticated HomeView metadata: model={info['model']} canRecordScreenStream={info.get('canRecordScreenStream')}")
         print('Authenticated control connection verified; requesting experimental activation.')
